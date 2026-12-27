@@ -1,7 +1,54 @@
 <!doctype html><html lang="zh"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Burger &amp; Co. PlayCanvas probe</title>
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#111}canvas{display:block}
-#hud{position:fixed;left:10px;top:10px;color:#fff;font:14px system-ui;background:rgba(0,0,0,.55);padding:8px 10px;border-radius:8px}</style>
-  <script type="module" crossorigin src="./assets/index-BS9Obzg8.js"></script>
-</head><body><div id="hud">probe: booting…</div></body></html>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#171410">
+<title>Burger &amp; Co. 汉堡事务所</title>
+<style>
+html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:#171410;overscroll-behavior:none}
+canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
+#hud{position:fixed;left:10px;top:10px;color:#fff;font:14px system-ui;background:rgba(0,0,0,.55);padding:8px 10px;border-radius:8px;z-index:3}
+body.play #hud{display:none}
+body.menu-open #sliceHud,body.menu-open #topbar,body.menu-open #tut,body.menu-open #queue,body.menu-open #phoneBtn,body.menu-open #pauseBtn{visibility:hidden!important}
+/* --- loading gate (play mode only; shown from first paint, before JS) --- */
+#boot{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:radial-gradient(120% 120% at 50% 30%,#2a2118 0%,#171410 70%);color:#f3ead9;font-family:system-ui,sans-serif;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);text-align:center}
+body.play #boot{display:flex}
+#boot.done{display:none!important}
+#boot .title{font-size:40px;font-weight:800;letter-spacing:1px}
+#boot .sub{color:#C3B091;font-size:16px;margin-top:-8px}
+#bootBarWrap{width:min(420px,78vw);height:10px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden}
+#bootBar{height:100%;width:0%;border-radius:6px;background:#C3B091;transition:width .25s ease}
+#bootStage{font-size:15px;color:#e8dcc4;min-height:20px}
+#bootPct{font-size:13px;color:#a99c83}
+#bootRetry{display:none;padding:12px 34px;border:0;border-radius:12px;background:#C3B091;color:#222;font-size:16px;font-weight:700}
+#boot .spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(195,176,145,.25);border-top-color:#C3B091;animation:bspin .9s linear infinite}
+@keyframes bspin{to{transform:rotate(360deg)}}
+/* --- portrait rotate prompt (play mode only) --- */
+#rotate{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  background:#171410;color:#f3ead9;font-family:system-ui,sans-serif;text-align:center;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#rotate .phone{width:44px;height:76px;border:3px solid #C3B091;border-radius:10px;position:relative;animation:rot 1.8s ease-in-out infinite}
+#rotate .phone::after{content:"";position:absolute;left:50%;bottom:6px;width:14px;height:3px;margin-left:-7px;border-radius:2px;background:#C3B091}
+@keyframes rot{0%,25%{transform:rotate(0deg)}55%,100%{transform:rotate(90deg)}}
+#rotate .big{font-size:24px;font-weight:700}
+#rotate .small{font-size:14px;color:#a99c83}
+@media (orientation:portrait){body.play #rotate{display:flex}}
+</style>
+  <script type="module" crossorigin src="./assets/index-DbpN0nB7.js"></script>
+</head><body>
+<div id="hud">probe: booting…</div>
+<div id="boot">
+  <div class="title">Burger &amp; Co.</div>
+  <div class="sub">汉堡事务所 · 全美连锁</div>
+  <div class="spin"></div>
+  <div id="bootBarWrap"><div id="bootBar"></div></div>
+  <div id="bootStage">正在准备厨房…</div>
+  <div id="bootPct">0%</div>
+  <button id="bootRetry" type="button">重试</button>
+</div>
+<div id="rotate">
+  <div class="phone"></div>
+  <div class="big">请横屏游玩</div>
+  <div class="small">把手机横过来，厨房马上开门</div>
+</div>
+<script>if(new URLSearchParams(location.search).has('play'))document.body.classList.add('play');</script></body></html>
